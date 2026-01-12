@@ -1,0 +1,39 @@
+<div class="hamburger-menu">
+    <div class="menu-icon" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="menu-items" id="menuItems">
+        <div class="menu-header">
+            <h3>Menu</h3>
+        </div>
+        <a href="/mano/home">Home</a>
+        <a href="/mano/details">Details Table</a>
+        <a href="/mano/admpanel">Admin Panel</a>
+    </div>
+</div>
+
+<script>
+    function toggleMenu() {
+        var menu = document.getElementById("menuItems");
+        var hamburger = document.querySelector(".hamburger-menu");
+        menu.classList.toggle("show");
+        hamburger.classList.toggle("active");
+    }
+
+    // Close menu when clicking outside
+    window.onclick = function (event) {
+        if (!event.target.matches('.menu-icon') && !event.target.matches('.menu-icon span')) {
+            var menu = document.getElementById("menuItems");
+            if (menu && menu.classList.contains('show')) {
+                // Check if click is inside the menu itself
+                if (!menu.contains(event.target)) {
+                    menu.classList.remove('show');
+                    var hamburger = document.querySelector(".hamburger-menu");
+                    if (hamburger) hamburger.classList.remove("active");
+                }
+            }
+        }
+    }
+</script>

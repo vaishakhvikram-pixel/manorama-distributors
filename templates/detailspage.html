@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+{%load static%}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABLE</title>
+    <link rel="stylesheet" href="{% static 'css/hamburger.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detailspage.css' %}">
+</head>
+
+<body>
+    {% include 'includes/hamburger_menu.html' %}
+
+    <div class="table-container">
+        <table class="retail-details">
+            <thead>
+                <tr>
+                    <th>DATE</th>
+                    <th>PLACES TRAVELLED</th>
+                    <th>PURPOSE</th>
+                    <th>START KM</th>
+                    <th>END KM</th>
+                    <th>TOTAL KM</th>
+                    <th>RATE/KM</th>
+                    <th>AMOUNT</th>
+                    <th>OTHERS</th>
+                    <th>TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in mod %}
+                <tr>
+                    <td>{{ item.date|date:"d-m-y" }}</td>
+                    <td>{{ item.places_travelled|upper }}</td>
+                    <td>{{ item.purpose }}</td>
+                    <td>{{ item.start_km }}</td>
+                    <td>{{ item.end_km }}</td>
+                    <td>{{ item.total_km }}</td>
+                    <td>{{ item.rate_per_km }}</td>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.others|default:"-" }}</td>
+                    <td>{{ item.total_cost }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+
+</body>
+
+</html>

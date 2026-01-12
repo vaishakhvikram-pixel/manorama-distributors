@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Details</title>
+    <link rel="stylesheet" href="{% static 'css/insertdet.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hamburger.css' %}">
+</head>
+
+<body>
+
+    {% include 'includes/hamburger_menu.html' %}
+
+    <div class="container">
+        <h2 class="main-heading">MALAYALA MANORAMA
+            DISTRIBUTORS</h2>
+
+        <div class="card">
+            <h3>ENTER TODAY'S DETAILS</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</body>
+
+</html>

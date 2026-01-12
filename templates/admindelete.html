@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Details</title>
+    <link rel="stylesheet" href="{% static 'css/insertdet.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hamburger.css' %}">
+</head>
+
+<body>
+    {% include 'includes/hamburger_menu.html' %}
+
+    <div class="container">
+        <div class="card" style="text-align: center;">
+            <h3 style="color: #d9534f;">Delete Record?</h3>
+            <p>Are you sure you want to delete the record for <strong>{{ pro.date }}</strong>?</p>
+            <p style="font-size: 0.9em; color: #666;">This action cannot be undone.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="btn-group">
+                    <button type="submit" style="background-color: #d9534f;">Yes, Delete</button>
+                    <a href="/mano/admpanel" style="text-decoration: none;"><button type="button"
+                            style="background-color: #ccc; color: black;">Cancel</button></a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn-group button {
+            padding: 10px 20px;
+            width: auto;
+        }
+    </style>
+</body>
+
+</html>

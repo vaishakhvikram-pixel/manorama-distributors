@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+{%load static%}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin panel</title>
+    <link rel="stylesheet" href="{% static 'css/hamburger.css' %}">
+    <link rel="stylesheet" href="{% static 'css/detailspage.css' %}">
+</head>
+
+<body>
+    {% include 'includes/hamburger_menu.html' %}
+
+    <div class="table-container">
+        <table class="retail-details">
+            <thead>
+                <tr>
+                    <th>DATE</th>
+                    <th>VIEW</th>
+                    <th>EDIT</th>
+                    <th>REMOVE</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td>{{item.date|date:"d-m-y"}}</td>
+                    <td><a href="{% url 'admview' item.id %}"><button class="action-btn view-btn">View</button></a></td>
+                    <td><a href="{% url 'admedit' item.id %}"><button class="action-btn edit-btn">Edit</button></a></td>
+                    <td><a href="{% url 'admdelete' item.id %}"><button class="action-btn delete-btn">Delete</button></a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+
+</body>
+
+
+
+</html>

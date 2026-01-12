@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Details</title>
+    <link rel="stylesheet" href="{% static 'css/hamburger.css' %}">
+    <link rel="stylesheet" href="{% static 'css/insertdet.css' %}">
+</head>
+
+<body>
+    {% include 'includes/hamburger_menu.html' %}
+
+    <div class="container">
+        <div class="card">
+            <h3>Details for {{ pro.date }}</h3>
+            <div class="detail-row"><label>Places Travelled:</label> <span>{{ pro.places_travelled }}</span></div>
+            <div class="detail-row"><label>Purpose:</label> <span>{{ pro.purpose }}</span></div>
+            <div class="detail-row"><label>Start KM:</label> <span>{{ pro.start_km }}</span></div>
+            <div class="detail-row"><label>End KM:</label> <span>{{ pro.end_km }}</span></div>
+            <div class="detail-row"><label>Total KM:</label> <span>{{ pro.total_km }}</span></div>
+            <div class="detail-row"><label>Rate/KM:</label> <span>{{ pro.rate_per_km }}</span></div>
+            <div class="detail-row"><label>Amount:</label> <span>{{ pro.amount }}</span></div>
+            <div class="detail-row"><label>Others:</label> <span>{{ pro.others|default:"0" }}</span></div>
+            <div class="detail-row" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                <label>Total Cost:</label> <strong>{{ pro.total_cost }}</strong>
+            </div>
+
+            <a href="/mano/admpanel"><button style="background: #ccc; color: black; margin-top: 20px;">Back</button></a>
+        </div>
+    </div>
+
+    <style>
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-row label {
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    /* Removed background gradient as requested */
+    margin: 0;
+    padding: 20px;
+    /* Reset padding */
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 60px;
+    /* moved margin here from table */
+    -webkit-overflow-scrolling: touch;
+    /* smooth scrolling on iOS */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* optional visual enhancement */
+}
+
+.retail-details {
+    width: 100%;
+    min-width: 800px;
+    /* Force minimum width to trigger scroll */
+    border-collapse: collapse;
+    margin-top: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Page-specific hamburger override */
+.hamburger-menu {
+    position: absolute !important;
+    /* Override fixed positioning so it scrolls with page */
+    top: 20px;
+    left: 20px;
+}
+
+/* Page-specific hamburger override */
+.menu-icon span {
+    background-color: #000080;
+    /* Navy Blue as requested */
+    box-shadow: none;
+    /* remove shadow if it interferes with specific color look */
+}
+
+/* Ensure menu items stay white/visible when menu is open (if using same class) */
+.hamburger-menu.active .menu-icon span {
+    background-color: #000080;
+}
+
+.retail-details th,
+.retail-details td {
+    border: 2px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Action Buttons */
+.action-btn {
+    padding: 10px 20px;
+    /* Reduced from 8px 16px */
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    /* Reduced from 14px */
+    transition: background-color 0.3s;
+}
+
+.view-btn {
+    background-color: #000080;
+    /* Navy Blue */
+}
+
+.view-btn:hover {
+    background-color: #000050;
+}
+
+.edit-btn {
+    background-color: #FFA500;
+    /* Orange */
+}
+
+.edit-btn:hover {
+    background-color: #cc8400;
+}
+
+.delete-btn {
+    background-color: #FF0000;
+    /* Red */
+}
+
+.delete-btn:hover {
+    background-color: #cc0000;
+}

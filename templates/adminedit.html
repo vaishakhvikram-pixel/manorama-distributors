@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Details</title>
+    <link rel="stylesheet" href="{% static 'css/insertdet.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hamburger.css' %}">
+</head>
+
+<body>
+    {% include 'includes/hamburger_menu.html' %}
+
+    <div class="container">
+        <h2 class="main-heading">Edit Details</h2>
+
+        <div class="card">
+            <h3>Update Information</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="btn-group">
+                    <button type="submit" style="background-color: #FFA500;">Update</button>
+                    <a href="/mano/admpanel" style="text-decoration: none;"><button type="button"
+                            style="background-color: #ccc; color: black;">Cancel</button></a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-group button {
+            flex: 1;
+        }
+    </style>
+</body>
+
+</html>
